@@ -19,6 +19,7 @@ namespace MVVMSample
         public MainWindow()
         {
             InitializeComponent();
+            DataContext = new MainWindowViewModel();
         }
     }
 }

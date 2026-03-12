@@ -1,6 +1,6 @@
 ﻿using System.Windows.Input;
 
-namespace MVVMSample
+namespace MVVMSample.viewmodel
 {
     public class CommandBase : ICommand
     {

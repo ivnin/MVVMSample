@@ -13,8 +13,7 @@ namespace MVVMSample.viewmodel
     {
         public event PropertyChangedEventHandler PropertyChanged;
 
-        private readonly Dictionary<string, object> propertyValues = new();
-
+        private readonly Dictionary<string, object?> propertyValues = new();
 
         public T GetProperty<T>([CallerMemberName] string? propertyName = null)
         {
@@ -26,12 +25,16 @@ namespace MVVMSample.viewmodel
             throw new InvalidOperationException();
         }
 
-        public void SetProperty(object value, [CallerMemberName] string? propertyName = null)
+        public void SetProperty(object? value, [CallerMemberName] string? propertyName = null)
         {
             if (propertyName is not null)
             {
-                propertyValues[propertyName] = value;
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+                propertyValues.TryGetValue(propertyName, out var before);
+                if (before != value)
+                {
+                    propertyValues[propertyName] = value;
+                    PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+                }
             }
 
         }
